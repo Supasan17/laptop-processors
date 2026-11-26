@@ -4,6 +4,8 @@ Die Shot is a one-page field guide to current laptop processors from Apple, Inte
 
 It's written for people choosing a laptop who don't know terms like P-cores, TOPS or process nodes.
 
+**Live site:** <https://supasan17.github.io/laptop-processors/>
+
 ## What's on the page
 
 - **Interactive die map**: click a part of the chip to see what it does (performance and efficiency cores, cache, GPU, NPU, media engine, memory controller, I/O).
