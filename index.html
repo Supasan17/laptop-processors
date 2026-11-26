@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Die Shot — Laptop Processors, Decoded</title>
+<meta name="description" content="A field guide to laptop processors from Apple, Intel, AMD and Qualcomm: what's inside, how they compare, and which one fits the way you work.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<canvas id="ribbons" aria-hidden="true"></canvas>
+
+<header class="nav" id="top">
+  <a class="brand" href="#top" aria-label="Die Shot home">
+    <span class="brand-mark" aria-hidden="true"></span>Die Shot
+  </a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#makers">Makers</a>
+    <a href="#compare">Compare</a>
+    <a href="#anatomy">Anatomy</a>
+    <a href="#chooser">Chooser</a>
+  </nav>
+  <div class="nav-right">
+    <span class="status"><i></i>Data as of mid‑2026</span>
+    <a class="btn btn-lime btn-sm" href="#chooser">Find my chip</a>
+  </div>
+</header>
+
+<main>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-inner">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="dot"></span>4 makers / 10 chips / 1 field guide</p>
+        <h1>The silicon decides <em>everything.</em></h1>
+        <p class="lede">Battery life, fan noise, how fast your exports finish, whether local AI runs at all. It all starts with the processor. Here's what's inside today's laptop chips, minus the marketing.</p>
+        <div class="hero-ctas">
+          <a class="btn btn-lime" href="#chooser">Find my chip</a>
+          <a class="btn btn-ghost" href="#compare"><span class="kbd">10</span> Compare the lineup</a>
+        </div>
+        <p class="fine mono">Specs from manufacturer launch materials. Laptops tune power limits differently, so real-world speed varies.</p>
+      </div>
+
+      <div class="panel die-panel" aria-label="Interactive processor die map">
+        <div class="panel-head mono">
+          <span>die_map / generic SoC</span>
+          <span class="tag">hover a block</span>
+        </div>
+        <div class="die" id="die">
+          <button class="blk pcore" data-k="pcore" style="grid-area:p1">P</button>
+          <button class="blk pcore" data-k="pcore" style="grid-area:p2">P</button>
+          <button class="blk pcore" data-k="pcore" style="grid-area:p3">P</button>
+          <button class="blk pcore" data-k="pcore" style="grid-area:p4">P</button>
+          <button class="blk ecore" data-k="ecore" style="grid-area:e1">E</button>
+          <button class="blk ecore" data-k="ecore" style="grid-area:e2">E</button>
+          <button class="blk ecore" data-k="ecore" style="grid-area:e3">E</button>
+          <button class="blk ecore" data-k="ecore" style="grid-area:e4">E</button>
+          <button class="blk cache" data-k="cache" style="grid-area:ca">L3 / SLC cache</button>
+          <button class="blk gpu" data-k="gpu" style="grid-area:gp">GPU</button>
+          <button class="blk npu" data-k="npu" style="grid-area:np">NPU</button>
+          <button class="blk media" data-k="media" style="grid-area:me">Media</button>
+          <button class="blk mem" data-k="mem" style="grid-area:mc">Memory controller</button>
+          <button class="blk io" data-k="io" style="grid-area:io">I/O</button>
+        </div>
+        <div class="readout" id="readout" aria-live="polite">
+          <div class="readout-k mono">P‑cores</div>
+          <div class="readout-v">Performance cores. Big, fast, power-hungry. They take bursty work like opening apps, compiling and game logic.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAKERS STRIP -->
+  <section class="strip" aria-label="Manufacturers covered">
+    <span class="mono">Covering</span>
+    <span>Apple</span><span>Intel</span><span>AMD</span><span>Qualcomm</span>
+  </section>
+
+  <!-- MAKERS -->
+  <section class="section" id="makers">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>The makers</p>
+      <h2>Four companies, <em>four bets.</em></h2>
+      <p class="sub">Every laptop chip trades off speed, battery and compatibility. Each maker weights those differently.</p>
+    </div>
+    <div class="makers">
+      <article class="panel maker">
+        <div class="maker-top"><span class="mono tag">ARM · macOS</span><span class="isa">A</span></div>
+        <h3>Apple Silicon</h3>
+        <p>CPU, GPU, NPU and memory on one package. Hard to beat for performance per watt and battery life, but only in MacBooks.</p>
+        <ul class="mono"><li>M4 / M4 Pro / M4 Max</li><li>M5</li></ul>
+      </article>
+      <article class="panel maker">
+        <div class="maker-top"><span class="mono tag">x86 · Windows</span><span class="isa">I</span></div>
+        <h3>Intel Core Ultra</h3>
+        <p>The widest choice of laptops. Lunar Lake goes after battery life, Arrow Lake‑H after raw speed, and Panther Lake, on Intel's own 18A node, tries to do both.</p>
+        <ul class="mono"><li>Core Ultra 200V · 200H</li><li>Core Ultra series 3</li></ul>
+      </article>
+      <article class="panel maker">
+        <div class="maker-top"><span class="mono tag">x86 · Windows</span><span class="isa">R</span></div>
+        <h3>AMD Ryzen AI</h3>
+        <p>Lots of cores and strong Radeon graphics. Strix Halo puts a near-discrete GPU and up to 128 GB of unified memory into a thin laptop.</p>
+        <ul class="mono"><li>Ryzen AI 300</li><li>Ryzen AI Max</li></ul>
+      </article>
+      <article class="panel maker">
+        <div class="maker-top"><span class="mono tag">ARM · Windows</span><span class="isa">Q</span></div>
+        <h3>Snapdragon X</h3>
+        <p>Phone-style efficiency on Windows. Long battery life and big NPUs. Most apps run natively, and older x86 apps run through emulation.</p>
+        <ul class="mono"><li>X Elite / X Plus</li><li>X2 Elite</li></ul>
+      </article>
+    </div>
+  </section>
+
+  <!-- COMPARE -->
+  <section class="section" id="compare">
+    <div class="section-head row">
+      <div>
+        <p class="eyebrow"><span class="dot"></span>The lineup</p>
+        <h2>Spec sheet, <em>without the spin.</em></h2>
+      </div>
+      <div class="controls" role="group" aria-label="Filter by maker">
+        <button class="chip on" data-f="all">All</button>
+        <button class="chip" data-f="Apple">Apple</button>
+        <button class="chip" data-f="Intel">Intel</button>
+        <button class="chip" data-f="AMD">AMD</button>
+        <button class="chip" data-f="Qualcomm">Qualcomm</button>
+      </div>
+    </div>
+    <div class="panel table-wrap">
+      <table class="specs" id="specs">
+        <thead>
+          <tr>
+            <th scope="col" data-s="name">Chip</th>
+            <th scope="col" data-s="cores" class="num sortable">CPU cores <span aria-hidden="true">↕</span></th>
+            <th scope="col">Core layout</th>
+            <th scope="col">Graphics</th>
+            <th scope="col" data-s="tops" class="num sortable">NPU TOPS <span aria-hidden="true">↕</span></th>
+            <th scope="col">Process</th>
+            <th scope="col">Best at</th>
+          </tr>
+        </thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <p class="fine mono">TOPS = trillions of operations per second, at INT8 as quoted by each maker. Treat it as a rough guide; it isn't measured the same way across makers.</p>
+  </section>
+
+  <!-- NPU CHART -->
+  <section class="section split" id="npu">
+    <div class="split-copy">
+      <p class="eyebrow"><span class="dot"></span>Local AI</p>
+      <h2>The NPU went from footnote to <em>headline.</em></h2>
+      <p class="sub">Windows' Copilot+ features need an NPU of 40+ TOPS. Neural engines now sit beside the CPU and GPU, running background blur, live captions and on-device models without draining the battery.</p>
+      <ul class="legend mono">
+        <li><i class="lg-line"></i>Copilot+ PC threshold: 40 TOPS</li>
+      </ul>
+    </div>
+    <div class="panel chart-panel">
+      <div class="panel-head mono"><span>npu_tops / maker figures</span><span class="tag">INT8</span></div>
+      <div class="cubes" id="cubes"></div>
+    </div>
+  </section>
+
+  <!-- LIME BAND -->
+  <section class="pin" id="pin">
+    <div class="pin-sticky">
+    <div class="band" id="morph">
+      <p class="mono band-k">rule_01</p>
+      <h2 id="band-words">The best chip is the one <em>you'll actually push.</em></h2>
+      <a class="band-btn" id="band-btn" href="#chooser" aria-label="Go to the chip chooser">
+        <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 5l7 7-7 7M12 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+    </div>
+  </section>
+
+  <!-- ANATOMY -->
+  <section class="section" id="anatomy">
+    <div class="section-head">
+      <p class="eyebrow"><span class="dot"></span>Anatomy</p>
+      <h2>Six numbers worth <em>reading.</em></h2>
+      <p class="sub">The rest of the spec sheet is mostly noise. These six are worth reading.</p>
+    </div>
+    <div class="bento">
+      <article class="panel b b-wide">
+        <span class="mono tag">01 / cores</span>
+        <h3>Performance vs. efficiency cores</h3>
+        <p>Modern chips mix big and small cores. Big cores handle quick bursts; small cores handle background work on less power. The total count tells you less than the mix.</p>
+        <div class="core-viz" aria-hidden="true">
+          <span class="p"></span><span class="p"></span><span class="p"></span><span class="p"></span>
+          <span class="e"></span><span class="e"></span><span class="e"></span><span class="e"></span><span class="e"></span><span class="e"></span>
+        </div>
+      </article>
+      <article class="panel b">
+        <span class="mono tag">02 / tdp</span>
+        <h3>Power envelope</h3>
+        <p>The same chip runs faster in a thick laptop with big fans than in a thin one. A 15 W chip and a 45 W chip are built for different jobs.</p>
+        <div class="meter" aria-hidden="true"><i style="--w:28%"></i><i style="--w:62%"></i><i style="--w:100%"></i></div>
+      </article>
+      <article class="panel b">
+        <span class="mono tag">03 / igpu</span>
+        <h3>Integrated graphics</h3>
+        <p>Built-in GPUs can now run games and creative apps that used to need a separate graphics card. Look for the GPU core or compute-unit count.</p>
+      </article>
+      <article class="panel b">
+        <span class="mono tag">04 / memory</span>
+        <h3>Unified memory</h3>
+        <p>When the CPU and GPU share one pool of fast memory, big AI models and 8K timelines fit without copying data back and forth. You can't add more later, so buy enough upfront.</p>
+      </article>
+      <article class="panel b">
+        <span class="mono tag">05 / node</span>
+        <h3>Process node</h3>
+        <p>"3 nm" and "18A" are fab generations, not real measurements. A newer node usually means more transistors and lower power use.</p>
+      </article>
+      <article class="panel b b-wide">
+        <span class="mono tag">06 / isa</span>
+        <h3>ARM vs. x86</h3>
+        <p>ARM chips (Apple, Snapdragon) lead on battery life. x86 chips (Intel, AMD) run every Windows app and game natively, including anti-cheat and older drivers. If you rely on one specific piece of software, check that first.</p>
+        <div class="isa-row mono" aria-hidden="true"><span>ARM</span><span class="vs">⇄</span><span>x86</span></div>
+      </article>
+    </div>
+  </section>
+
+  <!-- TIERS -->
+  <section class="section" id="tiers">
+    <div class="section-head center">
+      <p class="eyebrow"><span class="dot"></span>Tiers</p>
+      <h2>You pay for headroom, <em>not for logos.</em></h2>
+    </div>
+    <div class="tiers">
+      <article class="panel tier">
+        <span class="mono tag">tier_01</span>
+        <h3>Everyday</h3>
+        <p class="tier-sub">Browsing, docs, calls, streaming. Battery life matters most.</p>
+        <ul>
+          <li>Apple M4 / M5</li>
+          <li>Core Ultra 5/7 200V</li>
+          <li>Snapdragon X Plus</li>
+        </ul>
+        <p class="tier-note mono">Get 16 GB RAM minimum</p>
+      </article>
+      <article class="panel tier hot">
+        <span class="mono tag">tier_02 · most people</span>
+        <h3>Creator</h3>
+        <p class="tier-sub">Photo and video editing, coding, light gaming, local AI.</p>
+        <ul>
+          <li>Apple M4 Pro</li>
+          <li>Ryzen AI 9 HX 370</li>
+          <li>Core Ultra X9 388H</li>
+          <li>Snapdragon X2 Elite</li>
+        </ul>
+        <p class="tier-note mono">Get 32 GB RAM if you edit video</p>
+      </article>
+      <article class="panel tier">
+        <span class="mono tag">tier_03</span>
+        <h3>Workstation</h3>
+        <p class="tier-sub">3D, big local models, 8K, heavy builds, sustained load.</p>
+        <ul>
+          <li>Apple M4 Max</li>
+          <li>Ryzen AI Max+ 395</li>
+          <li>Core Ultra 9 285H + dGPU</li>
+        </ul>
+        <p class="tier-note mono">Unified memory scales to 128 GB</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- CHOOSER -->
+  <section class="section" id="chooser">
+    <div class="chooser">
+      <div class="chooser-side panel">
+        <span class="brand small"><span class="brand-mark" aria-hidden="true"></span>Die Shot</span>
+        <p>Three questions, one recommendation. Nothing is stored and there's no sign-up.</p>
+        <div class="chooser-arrows" aria-hidden="true">»</div>
+      </div>
+      <div class="chooser-main">
+        <form id="quiz" class="quiz">
+          <fieldset>
+            <legend>Pick the task you <em>do</em> most.</legend>
+            <div class="opts">
+              <label><input type="radio" name="task" value="everyday" checked><span>Docs & browsing</span></label>
+              <label><input type="radio" name="task" value="creative"><span>Photo & video</span></label>
+              <label><input type="radio" name="task" value="code"><span>Code & builds</span></label>
+              <label><input type="radio" name="task" value="games"><span>Gaming</span></label>
+              <label><input type="radio" name="task" value="ai"><span>Local AI models</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>Which OS?</legend>
+            <div class="opts">
+              <label><input type="radio" name="os" value="any" checked><span>Don't mind</span></label>
+              <label><input type="radio" name="os" value="mac"><span>macOS</span></label>
+              <label><input type="radio" name="os" value="win"><span>Windows</span></label>
+            </div>
+          </fieldset>
+          <fieldset>
+            <legend>What matters more?</legend>
+            <div class="opts">
+              <label><input type="radio" name="pri" value="battery" checked><span>All-day battery</span></label>
+              <label><input type="radio" name="pri" value="power"><span>Max performance</span></label>
+            </div>
+          </fieldset>
+        </form>
+        <div class="result" id="result" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <span class="brand small"><span class="brand-mark" aria-hidden="true"></span>Die Shot</span>
+  <p class="mono">An independent explainer. Not affiliated with any chipmaker. Check specs against the laptop's own listing before you buy.</p>
+  <a href="#top" class="mono">Back to top ↑</a>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>
